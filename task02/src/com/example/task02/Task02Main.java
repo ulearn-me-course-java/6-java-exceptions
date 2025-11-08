@@ -11,6 +11,16 @@ public class Task02Main {
     }
 
     static String getSeason(int monthNumber) {
-        return "";//todo напишите здесь свою корректную реализацию этого метода, вместо существующей
+        //todo напишите здесь свою корректную реализацию этого метода, вместо существующей
+
+        if (monthNumber < 1 || monthNumber > 12) {
+            throw new IllegalArgumentException("monthNumber " + monthNumber
+                    + " is invalid, month number should be between 1..12");
+        }
+
+        if (monthNumber == 12 || monthNumber < 3) return "зима";
+        if (monthNumber < 6) return "весна";
+        if (monthNumber < 9) return "лето";
+        return "осень";
     }
 }
