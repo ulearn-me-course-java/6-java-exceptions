@@ -10,7 +10,15 @@ public class Task06Main {
     }
 
     void printMethodName() {
-        //todo напишите здесь свою корректную реализацию этого метода, вместо существующей
-    }
+        // Получаем стек вызовов
+        StackTraceElement[] stackTrace = Thread.currentThread().getStackTrace();
 
+        // Элемент с индексом 2 содержит информацию о методе, который вызвал текущий метод
+        // Индекс 0: getStackTrace
+        // Индекс 1: текущий метод (printMethodName)
+        // Индекс 2: метод, который вызвал printMethodName
+        String callerMethodName = stackTrace[2].getMethodName();
+
+        System.out.print(callerMethodName);
+    }
 }
