@@ -9,6 +9,6 @@ public class Task01Main {
 
     static void codeWithNPE() throws RuntimeException {
         //todo напишите здесь свою корректную реализацию этого метода, вместо существующей
-        throw new NullPointerException();
+        throw new NullPointerException("Ошибка - NULL");
     }
 }
