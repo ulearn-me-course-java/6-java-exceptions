@@ -28,7 +28,7 @@ public class Tests {
         new Task06Main().printMethodName();
         String actual = out.toString();
         actual = actual.replaceAll("\n", "");
-        Assert.assertEquals("testPrintMethodName", actual);
+        Assert.assertEquals("testPrintMethodName\n", actual);
     }
 
 }
