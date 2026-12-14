@@ -1,24 +1,28 @@
 package com.example.task07;
 
+import java.util.Objects;
+
 public class Task07Main {
 
     public static final String CHECKED = "checked";
     public static final String UNCHECKED = "unchecked";
     public static final String NONE = "none";
 
+    public Processor processor;
+
     public static void main(String[] args) {
     }
 
-    public Processor processor;
-
     public String getExceptionType() {
-        //todo напишите здесь свою корректную реализацию этого метода, вместо существующей
+        Objects.requireNonNull(processor, "processor must not be null");
+
         try {
-            processor.process(); //todo вы можете заменить реализацию этого метода для ручного дебага
+            processor.process();
+            return NONE;
+        } catch (RuntimeException | Error e) {
+            return UNCHECKED;
         } catch (Exception e) {
-
+            return CHECKED;
         }
-        return null;
     }
-
 }
